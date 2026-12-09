@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoPunto · Puntos de Reciclaje</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a class="logo" href="#">♻️ EcoPunto</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#">Inicio</a>
+      <a href="#">Guía</a>
+      <a href="#" class="activo" aria-current="page">Mapa</a>
+      <a href="#">Entrega</a>
+      <a href="#">Premios</a>
+      <a href="#">Perfil</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <section class="titulo">
+      <h1>Puntos de Reciclaje</h1>
+      <p>Encuentra el más cercano en Santiago.</p>
+    </section>
+
+    <div class="filtros" role="group" aria-label="Filtrar por material">
+      <button class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="filtro" data-filtro="papel" aria-pressed="false">Papel</button>
+      <button class="filtro" data-filtro="plastico" aria-pressed="false">Plástico</button>
+      <button class="filtro" data-filtro="vidrio" aria-pressed="false">Vidrio</button>
+      <button class="filtro" data-filtro="metal" aria-pressed="false">Metal</button>
+    </div>
+
+    <div class="vista">
+      <!-- Mapa -->
+      <div class="mapa" role="img" aria-label="Mapa de puntos de reciclaje en Santiago">
+        <div class="calle calle-h1"></div>
+        <div class="calle calle-h2"></div>
+        <div class="calle calle-v1"></div>
+        <div class="calle calle-v2"></div>
+        <div class="parque"></div>
+
+        <div class="pin pin-infotep" data-punto="infotep" data-tipos="papel plastico">♻️</div>
+        <div class="pin pin-monumento" data-punto="monumento" data-tipos="vidrio metal">♻️</div>
+        <div class="pin pin-jardines" data-punto="jardines" data-tipos="papel plastico vidrio metal">♻️</div>
+        <div class="pin pin-pucmm" data-punto="pucmm" data-tipos="vidrio">♻️</div>
+        <div class="pin pin-metal" data-punto="otro-metal" data-tipos="metal">♻️</div>
+        <div class="pin pin-verde" data-punto="otro-verde" data-tipos="papel plastico vidrio metal">♻️</div>
+
+        <span class="etiqueta etiqueta-infotep" data-punto="infotep" data-tipos="papel plastico">INFOTEP</span>
+        <span class="etiqueta etiqueta-monumento" data-punto="monumento" data-tipos="vidrio metal">Monumento</span>
+        <span class="etiqueta etiqueta-jardines" data-punto="jardines" data-tipos="papel plastico vidrio metal">Los Jardines</span>
+        <span class="etiqueta etiqueta-pucmm" data-punto="pucmm" data-tipos="vidrio">PUCMM</span>
+      </div>
+
+      <!-- Lista -->
+      <div class="lista">
+        <button class="punto" data-punto="infotep" data-tipos="papel plastico">
+          <span class="icono">♻️</span>
+          <span class="texto">
+            <strong>INFOTEP Cibao Norte</strong>
+            <span>Santiago · Papel y plástico</span>
+          </span>
+          <span class="distancia">0.8 km</span>
+        </button>
+
+        <button class="punto" data-punto="monumento" data-tipos="vidrio metal">
+          <span class="icono">♻️</span>
+          <span class="texto">
+            <strong>Zona Monumento</strong>
+            <span>Centro de Santiago · Vidrio y metal</span>
+          </span>
+          <span class="distancia">1.6 km</span>
+        </button>
+
+        <button class="punto" data-punto="jardines" data-tipos="papel plastico vidrio metal">
+          <span class="icono">♻️</span>
+          <span class="texto">
+            <strong>Sector Los Jardines</strong>
+            <span>Santiago · Todo tipo de material</span>
+          </span>
+          <span class="distancia">2.4 km</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+<script>
+  // Filtros por material
+  const botones = document.querySelectorAll('.filtro');
+  const elementos = document.querySelectorAll('[data-tipos]');
+
+  botones.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filtro = btn.dataset.filtro;
+      botones.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      elementos.forEach(el => {
+        const coincide = filtro === 'todos' || el.dataset.tipos.split(' ').includes(filtro);
+        if (el.classList.contains('punto')) {
+          el.classList.toggle('oculto', !coincide);
+        } else {
+          el.classList.toggle('atenuado', !coincide);
+        }
+      });
+    });
+  });
+
+  // Resaltar en el mapa el punto de la lista
+  document.querySelectorAll('.punto').forEach(tarjeta => {
+    const id = tarjeta.dataset.punto;
+    const enMapa = document.querySelectorAll('.pin[data-punto="' + id + '"]');
+    const on = () => { tarjeta.classList.add('resaltado'); enMapa.forEach(p => p.classList.add('resaltado')); };
+    const off = () => { tarjeta.classList.remove('resaltado'); enMapa.forEach(p => p.classList.remove('resaltado')); };
+    tarjeta.addEventListener('mouseenter', on);
+    tarjeta.addEventListener('mouseleave', off);
+    tarjeta.addEventListener('focus', on);
+    tarjeta.addEventListener('blur', off);
+  });
+</script>
+</body>
+</html>
