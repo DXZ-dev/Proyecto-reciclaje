@@ -1,1 +1,122 @@
+<!DOCTYPE html>
 
+<!-- Pagina «Registrar entrega» de ECOReciclaje -->
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega · ECOReciclaje</title>
+    <meta name="description" content="Registra en ECOReciclaje los residuos que entregaste en un punto de reciclaje de Santiago y suma puntos.">
+    <link rel="stylesheet" href="../static/css/Global.css">
+</head>
+
+<body>
+
+    <!-- INICIO: encabezado -->
+
+    <header>
+        <p class="logo"><span aria-hidden="true">♻️</span>ECOReciclaje</p>
+
+        <!-- INICIO: menu -->
+
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="guia.html">Guia</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+                <li><a href="premios.html">Premios</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="comunidad.html">Comunidad</a></li>
+            </ul>
+        </nav>
+
+        <!-- FIN: menu -->
+
+        <a class="boton" href="escanear.html">Escanear</a>
+    </header>
+
+    <!-- FIN: encabezado -->
+
+    <!-- INICIO: contenido principal -->
+
+    <main>
+        <h1>Registrar entrega</h1>
+        <p>Anota lo que dejaste en el punto de reciclaje. Cada <strong>kilo</strong> te da <strong>10 puntos</strong>.</p>
+
+        <!-- INICIO: formulario -->
+
+        <form action="perfil.html" method="post">
+
+            <!-- INICIO: punto de reciclaje -->
+
+            <p>
+                <label for="punto">Punto de reciclaje</label>
+                <select id="punto" name="punto" required>
+            <option value="">Elige un punto</option>
+            <option value="infotep">INFOTEP</option>
+            <option value="monumento">Zona Monumento</option>
+            <option value="jardines">Sector Los Jardines</option>
+            <option value="pucmm">PUCMM</option>
+          </select>
+            </p>
+
+            <!-- FIN: punto de reciclaje -->
+
+            <!-- INICIO: material -->
+
+            <fieldset>
+                <legend>Material</legend>
+                <p><input type="radio" id="papel" name="material" value="papel" required> <label for="papel">Papel y carton</label></p>
+                <p><input type="radio" id="plastico" name="material" value="plastico"> <label for="plastico">Plastico</label></p>
+                <p><input type="radio" id="vidrio" name="material" value="vidrio"> <label for="vidrio">Vidrio</label></p>
+                <p><input type="radio" id="metal" name="material" value="metal"> <label for="metal">Metal</label></p>
+                <p><input type="radio" id="organico" name="material" value="organico"> <label for="organico">Organico</label></p>
+            </fieldset>
+
+            <!-- FIN: material -->
+
+            <!-- INICIO: peso y fecha -->
+
+            <p>
+                <label for="peso">Peso (kg)</label>
+                <input type="number" id="peso" name="peso" min="0.1" step="0.1" required>
+            </p>
+            <p>
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" name="fecha" required>
+            </p>
+
+            <!-- FIN: peso y fecha -->
+
+            <p><button type="submit">Registrar entrega</button></p>
+        </form>
+
+        <!-- FIN: formulario -->
+
+        <!-- INICIO: aviso -->
+
+        <aside class="aviso">
+            <h2>¿No sabes en que contenedor va?</h2>
+            <p>Revisa la <a href="guia.html">guia de separacion</a> antes de entregar.</p>
+        </aside>
+
+        <!-- FIN: aviso -->
+
+    </main>
+
+    <!-- FIN: contenido principal -->
+
+    <!-- INICIO: pie -->
+    <footer>
+        <p><a href="mapa.html">Mapa del sitio</a></p>
+        <p>Correo: <a href="mailto:contacto@ecoreciclaje.com">contacto@ecoreciclaje.com</a></p>
+        <p>2026 EcoReciclaje. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- FIN: pie -->
+
+</body>
+
+</html>
