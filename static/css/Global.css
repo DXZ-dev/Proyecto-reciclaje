@@ -115,12 +115,16 @@ header nav a {
 
 /* Inicio del pie */
 
-footer {
+footer { 
     padding: 24px 32px;
     font-size: 13px;
-    color: #5F7064;
+    color: #ffffff;
+    background-color: #2E7D32;
     text-align: center;
 }
 
+footer a{
+    color: #ffffff;
+}
 
 /* Fin del pie */
