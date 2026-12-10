@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<!-- Pagina «Escanear envase» de ECOReciclaje -->
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escanear · ECOReciclaje</title>
+    <meta name="description" content="Escanea el codigo de barras de un envase con ECOReciclaje y descubre en que contenedor va.">
+    <link rel="stylesheet" href="../../static/css/Global.css">
+</head>
+
+<body>
+
+    <!-- INICIO: encabezado -->
+
+    <header>
+        <p class="logo"><span aria-hidden="true">♻️</span>ECOReciclaje</p>
+
+        <!-- INICIO: menu -->
+
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="guia.html">Guia</a></li>
+                <li><a href="mapa.html">Mapa</a></li>
+                <li><a href="premios.html">Premios</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="comunidad.html">Comunidad</a></li>
+            </ul>
+        </nav>
+
+        <!-- FIN: menu -->
+
+        <a class="boton" href="escanear.html" aria-current="page">Escanear</a>
+    </header>
+
+    <!-- FIN: encabezado -->
+
+    <!-- INICIO: contenido principal -->
+
+    <main>
+        <h1>Escanear envase</h1>
+        <p>Toma una foto del codigo de barras y te decimos en que contenedor va.</p>
+
+        <!-- INICIO: formulario de escaneo -->
+
+        <form action="escanear.html" method="post" enctype="multipart/form-data">
+
+            <!-- INICIO: camara -->
+
+            <p>
+                <label for="foto">Foto del codigo de barras</label>
+                <input type="file" id="foto" name="foto" accept="image/*" capture="environment">
+            </p>
+
+            <!-- FIN: camara -->
+
+            <!-- INICIO: codigo manual -->
+
+            <p>
+                <label for="codigo">O escribe el codigo</label>
+                <input type="text" id="codigo" name="codigo" inputmode="numeric" pattern="[0-9]{8,13}" placeholder="71234567890" title="Escribe el codigo de barras de 8 a 13 digitos">
+            </p>
+
+            <!-- FIN: codigo manual -->
+
+            <p><button type="submit">Buscar envase</button></p>
+        </form>
+
+        <!-- FIN: formulario de escaneo -->
+
+        <!-- INICIO: resultado -->
+
+        <section class="resultado">
+            <h2>Resultado</h2>
+            <h3>Botella de agua 500 ml</h3>
+            <ul>
+                <li><strong>Material:</strong> plastico</li>
+                <li><strong>Contenedor:</strong> <a href="guia.html">Plastico</a></li>
+                <li><strong>Consejo:</strong> vaciala y aplastala antes de entregarla.</li>
+            </ul>
+            <p><a class="boton" href="mapa.html">Ver puntos que reciben plastico</a></p>
+        </section>
+
+        <!-- FIN: resultado -->
+
+    </main>
+
+    <!-- FIN: contenido principal -->
+
+    <!-- INICIO: pie -->
+
+    <footer>
+        <p><a href="mapa.html">Mapa del sitio</a></p>
+        <p>Correo: <a href="mailto:contacto@ecoreciclaje.com">contacto@ecoreciclaje.com</a></p>
+        <p>2026 EcoReciclaje. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- FIN: pie -->
+
+</body>
+
+</html>
