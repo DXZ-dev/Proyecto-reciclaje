@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<!-- Pagina «Mapa de puntos de reciclaje» de ECOReciclaje -->
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa · ECOReciclaje</title>
+    <meta name="description" content="Mapa de ECOReciclaje: puntos de reciclaje en Santiago de los Caballeros y los materiales que recibe cada uno.">
+    <link rel="stylesheet" href="../static/css/Global.css" media="all">
+</head>
+
+<body>
+
+    <!-- INICIO: encabezado -->
+
+    <header>
+        <p class="logo"><span aria-hidden="true">♻️</span>ECOReciclaje</p>
+
+        <!-- INICIO: menu -->
+
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="guia.html">Guia</a></li>
+                <li><a href="mapa.html" aria-current="page">Mapa</a></li>
+                <li><a href="premios.html">Premios</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+                <li><a href="comunidad.html">Comunidad</a></li>
+            </ul>
+        </nav>
+
+        <!-- FIN: menu -->
+
+        <a class="boton" href="escanear.html">Escanear</a>
+    </header>
+
+    <!-- FIN: encabezado -->
+
+    <!-- INICIO: contenido principal -->
+
+    <main>
+        <h1>Puntos de reciclaje</h1>
+        <p>Encuentra el mas cercano en Santiago y revisa que materiales recibe.</p>
+        <iframe src="https://maps.google.com/maps?q=INFOTEP&amp;ll=19.4812721,-70.7058387&amp;z=18&amp;output=embed" width="584" height="270" style="border:0" loading="lazy" title="Mapa de Santiago con INFOTEP"></iframe>
+        <p><a href="https://www.google.com/maps/search/INFOTEP/@19.4812721,-70.7058387,17.75z?entry=ttu&amp;g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+
+        <!-- INICIO: filtros -->
+
+        <section class="filtros">
+            <h2>Filtrar por material</h2>
+            <ul>
+                <li><button type="button" aria-pressed="true">Todos</button></li>
+                <li><button type="button" aria-pressed="false">Papel</button></li>
+                <li><button type="button" aria-pressed="false">Plastico</button></li>
+                <li><button type="button" aria-pressed="false">Vidrio</button></li>
+                <li><button type="button" aria-pressed="false">Metal</button></li>
+            </ul>
+        </section>
+
+        <!-- FIN: filtros -->
+
+        <!-- INICIO: lista de puntos -->
+
+        <section class="puntos">
+            <h2>Puntos cercanos</h2>
+
+            <!-- INICIO: punto INFOTEP -->
+
+            <article class="punto">
+                <h3>INFOTEP</h3>
+                <p>Santiago · Papel y plastico</p>
+                <p><strong>0.8 km</strong></p>
+            </article>
+
+            <!-- FIN: punto INFOTEP -->
+
+            <!-- INICIO: punto Monumento -->
+
+            <article class="punto">
+                <h3>Zona Monumento</h3>
+                <p>Centro de Santiago · Vidrio y metal</p>
+                <p><strong>1.6 km</strong></p>
+            </article>
+
+            <!-- FIN: punto Monumento -->
+
+            <!-- INICIO: punto Los Jardines -->
+
+            <article class="punto">
+                <h3>Sector Los Jardines</h3>
+                <p>Santiago · Todo tipo de material</p>
+                <p><strong>2.4 km</strong></p>
+            </article>
+
+            <!-- FIN: punto Los Jardines -->
+
+            <!-- INICIO: punto PUCMM -->
+
+            <article class="punto">
+                <h3>PUCMM</h3>
+                <p>Santiago · Vidrio</p>
+                <p><strong>3.1 km</strong></p>
+            </article>
+
+            <!-- FIN: punto PUCMM -->
+
+        </section>
+
+        <!-- FIN: lista de puntos -->
+
+        <!-- INICIO: aviso -->
+
+        <aside class="aviso">
+            <h2>¿Ya llegaste al punto?</h2>
+            <p>Registra tu <a href="entrega.html">entrega</a> para sumar puntos.</p>
+        </aside>
+
+        <!-- FIN: aviso -->
+
+    </main>
+
+    <!-- FIN: contenido principal -->
+
+    <!-- INICIO: pie -->
+
+    <footer>
+        <p><a href="mapa.html">Mapa del sitio</a></p>
+        <p>Correo: <a href="mailto:contacto@ecoreciclaje.com">contacto@ecoreciclaje.com</a></p>
+        <p>2026 EcoReciclaje. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- FIN: pie -->
+
+</body>
+
+</html>
